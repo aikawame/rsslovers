@@ -1,0 +1,14 @@
+.container[data-expanded="false"] :global(.is-extra-feed) {
+  display: none;
+}
+
+.more {
+  width: 100%;
+  font: inherit;
+  color: $brand-color-normal;
+  cursor: pointer;
+  background: transparent;
+  border-top: none;
+  border-right: none;
+  border-left: none;
+}

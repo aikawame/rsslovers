@@ -1,124 +1,103 @@
-$brand-orange: #fa9d39;
-
-@use "bulma/sass" as * with (
-  $orange: $brand-orange,
-  $primary: $brand-orange,
-  $info: hsl(204deg, 71%, 53%),
-  $footer-padding: 3rem 1rem,
+@use "bulma/sass/utilities" as * with (
+  $primary: $brand-color-normal,
+  $warning: $brand-color-light,
+  $info: $common-button-background-color,
+  $link: $common-a-color,
+);
+@use "bulma/sass/base";
+@use "bulma/sass/themes";
+@use "bulma/sass/elements/button";
+@use "bulma/sass/elements/content";
+@use "bulma/sass/elements/title";
+@use "bulma/sass/components/card" with (
+  $card-shadow: 0 0 0 1px var(--bulma-border),
+);
+@use "bulma/sass/components/navbar";
+@use "bulma/sass/components/panel" with (
+  $panel-heading-padding: 0.75rem 1rem,
+  $panel-shadow: 0 0 0 1px var(--bulma-border),
+);
+@use "bulma/sass/form/input-textarea";
+@use "bulma/sass/layout/container";
+@use "bulma/sass/layout/hero";
+@use "bulma/sass/layout/section" with (
   $section-padding: 1.5rem 1rem,
   $section-padding-desktop: 2rem 0,
 );
+@use "bulma/sass/layout/footer" with (
+  $footer-padding: 3rem 1rem,
+);
+@use "bulma/sass/grid/columns";
+@use "bulma/sass/helpers";
 
 :root {
-  --bulma-hr-background-color: #{$orange};
-  --bulma-hr-height: 1px;
-  --bulma-hr-margin: 0;
-  --bulma-notification-radius: 0px;
-  --bulma-orange-invert: #ffffff;
-  --bulma-orange-invert-l: 100%;
-  --bulma-primary-invert: #ffffff;
   --bulma-primary-invert-l: 100%;
   --bulma-info-invert-l: 100%;
-  --bulma-panel-heading-background-color: #ededed;
-  --bulma-panel-heading-color: #363636;
-  --bulma-footer-background-color: #fafafa;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bulma-panel-heading-background-color: #2b2f36;
-    --bulma-panel-heading-color: #f5f5f5;
-    --bulma-footer-background-color: #14161a;
-  }
-}
-
-[data-theme="dark"] {
-  --bulma-panel-heading-background-color: #2b2f36;
-  --bulma-panel-heading-color: #f5f5f5;
-  --bulma-footer-background-color: #14161a;
-}
-
-.panel {
-  --bulma-panel-shadow: none;
-  --bulma-panel-block-hover-background-color: var(--bulma-orange-light);
-  --bulma-panel-icon-color: #{$orange};
-  border: 1px solid var(--bulma-border);
-
-  .panel-heading {
-    color: var(--bulma-panel-heading-color);
-    background-color: var(--bulma-panel-heading-background-color);
-  }
+  color-scheme: light dark;
 }
 
 h2::before {
   margin-right: 0.5rem;
   font-family: icons, sans-serif;
-  color: #e3702d;
+  color: $brand-color-normal;
   content: "\f09e";
-}
-
-img,
-svg {
-  line-height: 1;
-  vertical-align: bottom;
 }
 
 dt {
   font-weight: bold;
 }
 
-small {
-  font-size: 0.75rem;
-}
+.card {
+  .card-content {
+    position: relative;
+    cursor: pointer;
 
-.content h3 {
-  margin-bottom: 0;
-}
+    &:hover {
+      background-color: light-dark(var(--bulma-primary-95), var(--bulma-primary-10));
+    }
 
-.grecaptcha-badge {
-  visibility: hidden;
-}
+    img {
+      height: 100px;
+    }
 
-.hero {
-  background: linear-gradient(#fa9d39, #e3702d);
-}
+    .card-submit-label {
+      display: block;
+      cursor: pointer;
+    }
 
-.navbar-burger {
-  width: 7.5rem;
-  height: 5rem;
-  padding: 20px 12px;
-}
-
-.panel-block {
-  &.more {
-    color: $orange;
-  }
-}
-
-.card-footer-item {
-  min-height: 64px;
-}
-
-.supporters {
-  h3 {
-    text-align: center;
-
-    &.gold {
-      color: #363636;
-      background: palegoldenrod;
+    .card-submit-label::after,
+    a::after {
+      position: absolute;
+      inset: 0;
+      content: "";
     }
   }
 
-  ul {
-    display: flex;
-    padding: 1rem 0;
-    margin: 0;
+  .card-footer-item {
+    min-height: 64px;
+  }
+}
 
-    li {
-      padding: 0 1rem 1rem;
-      margin: 0;
-      text-align: center;
-      list-style-type: none;
+.panel {
+  .panel-heading {
+    color: light-dark(var(--bulma-grey-darker), var(--bulma-white-ter));
+    background-color: light-dark(var(--bulma-border-weak), var(--bulma-grey-darker));
+  }
+
+  .panel-block {
+    &:hover {
+      background-color: light-dark(var(--bulma-primary-95), var(--bulma-primary-10));
+    }
+
+    a {
+      color: inherit;
+
+      &::before {
+        margin-right: 0.5rem;
+        font-family: icons, sans-serif;
+        color: $brand-color-normal;
+        content: "\f143";
+      }
     }
   }
 }

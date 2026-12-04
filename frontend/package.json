@@ -15,12 +15,13 @@
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.6.3",
+    "@next/third-parties": "^16.5.0",
     "bulma": "^1.0.4",
     "next": "16.4.6",
     "nodemailer": "^10.6.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
+    "resend": "^6.41.0",
     "sass": "^1.108.2",
     "stripe": "^23.2.0"
   },

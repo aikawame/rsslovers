@@ -15,16 +15,16 @@
     a {
       display: inline-block;
       padding: 0.3rem 0.6rem;
-      color: #fff;
-      background: #c0c0c0;
+      color: $share-button-color;
+      background: $share-button-background-color;
       border-radius: 50%;
 
-      &.support:hover {
-        background: #fa9d39;
+      &.x:hover {
+        background: $share-button-x-color;
       }
 
-      &.x:hover {
-        background: #0f1419;
+      &.support:hover {
+        background: $brand-color-normal;
       }
     }
   }
@@ -42,10 +42,4 @@
       content: "|";
     }
   }
-}
-
-.notification {
-  position: absolute;
-  z-index: 9999;
-  width: 100%;
 }
