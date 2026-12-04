@@ -4,7 +4,8 @@ declare namespace NodeJS {
     readonly NEXT_PUBLIC_ANALYTICS_ID: string
     readonly NEXT_PUBLIC_ASSETS_URL: string
 
-    readonly STRIPE_SECRET_KEY: string
+    readonly STRIPE_API_KEY: string
+    readonly STRIPE_WEBHOOK_SECRET: string
     readonly STRIPE_PRICE_100: string
     readonly STRIPE_PRICE_300: string
     readonly STRIPE_PRICE_1000: string
@@ -14,9 +15,17 @@ declare namespace NodeJS {
 
     readonly EMAIL_FROM: string
     readonly EMAIL_TO: string
-    readonly SMTP_HOST: string
-    readonly SMTP_PASS: string
+    readonly RESEND_API_KEY: string
   }
+}
+
+declare module '*/config/supporters.yml' {
+  const config: {
+    id: string
+    name: string
+    members: string[]
+  }[]
+  export default config
 }
 
 declare module '*.yml' {

@@ -1,10 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import Main from '../components/Main'
-import Section from '../components/Section'
+import Hero from '@/components/Hero'
+import Section from '@/components/Section'
+
+export const metadata: Metadata = {
+  title: 'ご支援ありがとうございます',
+  description: 'RSS愛好会へのご支援に関するご案内です。'
+}
 
 export default function About() {
   return (
-    <Main title="ご支援ありがとうございます">
+    <>
+      <Hero title={metadata.title} />
       <Section heading="御礼">
         <p>
           RSS愛好会の活動にご協力いただきまして、誠にありがとうございます。
@@ -16,6 +23,6 @@ export default function About() {
         </p>
         <p>今後ともRSS愛好会をよろしくお願いいたします。</p>
       </Section>
-    </Main>
+    </>
   )
 }

@@ -68,8 +68,24 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  stripe:
+    image: stripe/stripe-cli:latest
+    env_file:
+      - path: ./frontend/.env.development
+        required: true
+      - path: frontend/.env.development.local
+        required: false
+    volumes:
+      - stripe_config:/root/.config/stripe
+    command: >
+      listen
+      --forward-to http://frontend:3000/api/webhooks/stripe
+      --events checkout.session.completed,customer.subscription.updated,customer.subscription.deleted,invoice.payment_failed
+    depends_on:
+      - frontend
 volumes:
   bundle:
   node_modules:
   mail_data:
   storage_data:
+  stripe_config:

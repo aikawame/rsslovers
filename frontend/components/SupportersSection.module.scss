@@ -1,0 +1,18 @@
+.supporters {
+  h3 {
+    text-align: center;
+
+    &.gold {
+      color: var(--bulma-grey-darker);
+      background: $panel-heading-background-color-gold;
+    }
+  }
+
+  ul {
+    padding: 1rem 0 0.5rem;
+
+    li {
+      text-align: center;
+    }
+  }
+}

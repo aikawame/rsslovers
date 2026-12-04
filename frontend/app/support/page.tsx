@@ -1,12 +1,19 @@
-import Image from 'next/legacy/image'
+import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import Main from '../components/Main'
-import Section from '../components/Section'
-import SupportersList from '../components/SupportersList'
+import Hero from '@/components/Hero'
+import Section from '@/components/Section'
+import SupportersSection from '@/components/SupportersSection'
 
-export default function Support() {
+export const metadata: Metadata = {
+  title: 'RSS愛好会へのご支援',
+  description: 'RSS愛好会へのご支援に関するご案内です。'
+}
+
+export default function Page() {
   return (
-    <Main title="RSS愛好会へのご支援">
+    <>
+      <Hero title={metadata.title} />
       <Section heading="ご支援のお願い">
         <p>
           RSS愛好会は個人開発による非営利のサービスです。
@@ -31,28 +38,28 @@ export default function Support() {
           <div className="column is-one-third-desktop is-half-tablet">
             <div className="card">
               <div className="card-content">
-                <form id="stripe100" action="/api/checkouts?price=100" method="POST">
-                  <p className="title has-text-centered">
+                <form id="stripe-default" action="/api/checkouts?price=100" method="POST">
+                  <label className="card-submit-label title has-text-centered">
                     <input type="image" src="/images/stripe.svg" width="200" height="100" alt="Stripe" />
-                  </p>
+                  </label>
                 </form>
               </div>
               <footer className="card-footer">
                 <div className="card-footer-item">アカウント不要</div>
                 <div className="card-footer-item">
-                  <form id="stripe100" action="/api/checkouts?price=100" method="POST">
+                  <form id="stripe-100" action="/api/checkouts?price=100" method="POST">
                     <input className="button is-rounded is-info" type="submit" value="100円/月" />
                   </form>
                 </div>
               </footer>
               <footer className="card-footer">
                 <div className="card-footer-item">
-                  <form id="stripe300" action="/api/checkouts?price=300" method="POST">
+                  <form id="stripe-300" action="/api/checkouts?price=300" method="POST">
                     <input className="button is-rounded is-info" type="submit" value="300円/月" />
                   </form>
                 </div>
                 <div className="card-footer-item">
-                  <form id="stripe1000" action="/api/checkouts?price=1000" method="POST">
+                  <form id="stripe-1000" action="/api/checkouts?price=1000" method="POST">
                     <input className="button is-rounded is-info" type="submit" value="1,000円/月" />
                   </form>
                 </div>
@@ -123,7 +130,7 @@ export default function Support() {
           過去にご支援いただきました方も含めてお名前掲載させていただきます。
         </p>
       </Section>
-      <SupportersList />
-    </Main>
+      <SupportersSection />
+    </>
   )
 }

@@ -1,11 +1,18 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import Main from '../components/Main'
-import Section from '../components/Section'
-import SupportersList from '../components/SupportersList'
+import Hero from '@/components/Hero'
+import Section from '@/components/Section'
+import SupportersSection from '@/components/SupportersSection'
+
+export const metadata: Metadata = {
+  title: 'RSS愛好会とは',
+  description: 'RSS愛好会の提供するサービスに関するご案内です。'
+}
 
 export default function About() {
   return (
-    <Main title="サービス案内">
+    <>
+      <Hero title={metadata.title} />
       <Section heading="RSS愛好会とは">
         <p>RSS愛好会は、有志によるRSSフィード配信サービスです。</p>
         <p>
@@ -46,7 +53,7 @@ export default function About() {
         </p>
         <p>また、本サービスおよび配信するRSSフィードは、予告なく改廃される場合があります。</p>
       </Section>
-      <SupportersList />
-    </Main>
+      <SupportersSection />
+    </>
   )
 }

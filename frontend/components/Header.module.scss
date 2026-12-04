@@ -1,0 +1,20 @@
+.header {
+  position: relative;
+  padding-bottom: 1px;
+
+  &::after {
+    position: absolute;
+    left: 50%;
+    width: 100vw;
+    height: 1px;
+    content: "";
+    background-color: var(--bulma-warning);
+    transform: translateX(-50%);
+  }
+}
+
+:global(.navbar-burger).button {
+  width: 7.5rem;
+  height: 5rem;
+  padding: 20px 12px;
+}
