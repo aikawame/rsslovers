@@ -10,7 +10,7 @@ export default function SupportersSection() {
       {config.map((category) => (
         <section className="panel" key={category.id}>
           <h3 className={`${styles[category.id]} panel-heading is-size-5`}>{category.name}</h3>
-          <ul className="columns is-multiline is-centered mb-2">
+          <ul className="columns is-mobile is-multiline is-centered mb-2">
             {category.members.map((member) => (
               <li className="column is-half-mobile is-one-third-tablet is-one-fifth-desktop" key={member}>
                 {member}
