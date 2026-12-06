@@ -46,7 +46,3 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
-
-# sitemap
-/public/robots.txt
-/public/sitemap*
