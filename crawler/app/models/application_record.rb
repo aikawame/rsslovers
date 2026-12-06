@@ -2,7 +2,7 @@
 
 # 基底アクティブレコード
 class ApplicationRecord < ActiveYaml::Base
-  set_root_path "#{ENV.fetch('SHARED_PATH', 'shared')}/data"
+  set_root_path Rails.root.join('data')
 
   include ActiveHash::Associations
 end

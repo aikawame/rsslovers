@@ -1,4 +1,4 @@
-import config from '@/shared/config/supporters.yml'
+import config from '@/config/supporters.yml'
 import styles from './SupportersSection.module.scss'
 
 export default function SupportersSection() {

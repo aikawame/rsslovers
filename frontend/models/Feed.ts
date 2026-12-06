@@ -1,4 +1,4 @@
-import yaml from '@/shared/data/feeds.yml'
+import yaml from '@/data/feeds.yml'
 import { ApplicationRecord, type BaseAttributes } from './ApplicationRecord'
 import { Site } from './Site'
 
