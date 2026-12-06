@@ -14,8 +14,14 @@ services:
     build:
       context: frontend
       dockerfile: Dockerfile.dev
+    env_file:
+      - path: ./frontend/.env.development
+        required: true
+      - path: ./frontend/.env.development.local
+        required: false
     ports:
       - '3000:3000'
+      - '8787:8787'
     volumes:
       - ./frontend:/app:cached
       - node_modules:/app/node_modules
@@ -72,7 +78,7 @@ services:
     env_file:
       - path: ./frontend/.env.development
         required: true
-      - path: frontend/.env.development.local
+      - path: ./frontend/.env.development.local
         required: false
     volumes:
       - stripe_config:/root/.config/stripe
