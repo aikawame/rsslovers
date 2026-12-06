@@ -20,7 +20,6 @@ jobs:
       TZ: Asia/Tokyo
       RAILS_ENV: ${{ (github.actor == 'nektos/act') && 'development' || 'production' }}
       RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
-      SHARED_PATH: ../shared
 
     steps:
       - uses: actions/checkout@v5

@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - 'crawler/**'
-      - 'shared/**'
 
 jobs:
   test:
