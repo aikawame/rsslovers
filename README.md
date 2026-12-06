@@ -14,7 +14,7 @@ RSS愛好会のウェブサイト本体です。
 - フレームワーク: Next.js 16.x
 - Linter: Biome
 - CI: GitHub Actions 
-- 実行基盤: Vercel
+- 実行基盤: Cloudflare Workers
 
 ### クローラー
 

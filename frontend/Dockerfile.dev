@@ -2,6 +2,11 @@ FROM node:26-slim
 
 WORKDIR /app
 
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+    ca-certificates && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
 ENV TZ=Asia/Tokyo
 
 COPY package*.json ./
