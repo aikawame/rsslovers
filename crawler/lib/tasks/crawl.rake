@@ -4,7 +4,7 @@ desc 'Crawl specified sites and feeds immediately'
 task :crawl, %w[site_id label] => :environment do |_, args|
   Rails.logger.info('クロールを開始します...')
   notification_items = Item.all_notification_items
-  Feed.shuffled(args).to_a.shuffle.each do |feed|
+  Feed.shuffled(args).each do |feed|
     Rails.logger.info("#{feed.site.name} - #{feed.name}")
     feed.crawl_and_generate_items
     next unless feed.crawled?
