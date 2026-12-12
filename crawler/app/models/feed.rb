@@ -53,15 +53,15 @@ class Feed < ApplicationRecord
     @items = crawler.fetch_items
     Sentry.capture_message("#{site.name}の#{name}の記事が取得されませんでした。") if @items.empty?
     @crawled = true
-    self
   rescue StandardError => e
+    return if oricon_too_many_requests_error?(e)
+
     if retry_count >= MAX_RETRY_COUNT
       Sentry.capture_exception(e)
     else
       wait_before_retry(e, retry_count)
       crawl_and_generate_items(retry_count + 1)
     end
-    self
   end
 
   def save
@@ -78,19 +78,13 @@ class Feed < ApplicationRecord
   private
 
   def wait_before_retry(error, retry_count)
-    wait_seconds = retry_after_seconds(error) || ((BASE_WAIT_SECONDS * (2**retry_count)) + rand(1..10))
+    wait_seconds = (BASE_WAIT_SECONDS * (2**retry_count)) + rand(1..10)
     Rails.logger.warn("エラー発生のため#{wait_seconds}秒待機後に再試行します...(#{retry_count + 1}/3)")
     Rails.logger.warn(error.message)
     sleep(wait_seconds)
   end
 
-  def retry_after_seconds(error)
-    return nil unless error.is_a?(OpenURI::HTTPError) && error.io.status[0] == '429'
-
-    raw = error.io.meta['retry-after']
-    return nil if raw.blank?
-
-    seconds = Integer(raw, exception: false)
-    seconds&.positive? ? [seconds, 180].min : nil
+  def oricon_too_many_requests_error?(error)
+    error.is_a?(OpenURI::HTTPError) && error.io.status[0] == '429' && site.label == 'oricon'
   end
 end
