@@ -14,14 +14,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@marsidev/react-turnstile": "^1.7.0",
+    "@marsidev/react-turnstile": "^1.8.0",
     "@next/third-parties": "^16.5.3",
     "bulma": "^1.0.4",
     "next": "16.5.3",
-    "nodemailer": "^11.1.0",
+    "nodemailer": "^11.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "resend": "^6.51.0",
+    "resend": "^6.51.2",
     "stripe": "^23.4.0"
   },
   "devDependencies": {
